@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H.M Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #000;
+      color: #FFD700;
+      overflow-x: hidden;
+    }
+    .sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 200px;
+      height: 100%;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+      box-shadow: -2px 0 10px rgba(255, 215, 0, 0.5);
+    }
+    .sidebar a {
+      text-decoration: none;
+      background: transparent;
+      border: 2px solid #FFD700;
+      color: #FFD700;
+      padding: 10px 20px;
+      margin: 15px 0;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: all 0.3s;
+      text-align: center;
+      display: block;
+      width: 140px;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #FFD700;
+      color: #000;
+      transform: scale(1.1);
+    }
+    .support-btn {
+      background: linear-gradient(45deg, #FFD700, #FFB700);
+      color: #000 !important;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .logo {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      font-size: 40px;
+      font-weight: bold;
+      color: #FFD700;
+      padding: 20px 40px;
+      border: 3px solid #FFD700;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #FFD700;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700; }
+      to { text-shadow: 0 0 25px #FFEA00, 0 0 50px #FFD700; }
+    }
+    .icons {
+      position: absolute;
+      top: 150px;
+      left: 20px;
+      width: calc(100% - 240px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: flex-start;
+      z-index: 1;
+    }
+    .icon {
+      font-size: 60px;
+      color: #FFD700;
+      opacity: 0;
+      animation: floatIcons 6s infinite;
+    }
+    @keyframes floatIcons {
+      0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+      25% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+      50% { opacity: 0; transform: translateY(-30px) scale(1); }
+      100% { opacity: 0; transform: translateY(20px) scale(0.8); }
+    }
+    .products {
+      margin: 200px auto;
+      max-width: 1000px;
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 20px;
+      animation: fadeIn 1s;
+    }
+    .product {
+      background: #111;
+      border: 2px solid #FFD700;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255,215,0,0.4);
+      transition: transform 0.3s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    .product h3 {
+      margin: 10px 0;
+      font-size: 22px;
+      color: #FFD700;
+    }
+    .product p {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">H.M Store</div>
+  <div class="sidebar">
+    <a id="supportLink" href="#" target="_blank" class="support-btn">الدعم الفني</a>
+    <a href="#" onclick="showSection('products', this)">الأصناف</a>
+    <a href="#" onclick="showSection('offers', this)">العروض</a>
+  </div>
+
+  <div class="icons">
+    <div class="icon">★</div>
+    <div class="icon">✦</div>
+    <div class="icon">❂</div>
+    <div class="icon">✧</div>
+    <div class="icon">✪</div>
+  </div>
+
+  <section id="products" class="products"></section>
+  <section id="offers" class="products"></section>
+
+  <script>
+    function showSection(id, el) {
+      document.querySelectorAll('.products').forEach(sec => sec.style.display = 'none');
+      document.getElementById(id).style.display = 'grid';
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+      loadData(id);
+    }
+
+    function loadData(section) {
+      const products = JSON.parse(localStorage.getItem("products")) || [
+        {name: "إكسسوار ذهبي فاخر", price: "500", image: "https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=600&q=80"},
+        {name: "خاتم ذهبي أنيق", price: "750", image: "https://images.unsplash.com/photo-1518544801958-efcbf8a7ec10?auto=format&fit=crop&w=600&q=80"},
+        {name: "إسوارة ذهبية كلاسيك", price: "650", image: "https://images.unsplash.com/photo-1603808033192-0825a95dc32d?auto=format&fit=crop&w=600&q=80"}
+      ];
+
+      const offers = JSON.parse(localStorage.getItem("offers")) || [
+        {name: "عرض خاص - إكسسوار ذهبي", price: "400", image: "https://images.unsplash.com/photo-1602526218075-9af7fbb3e7e3?auto=format&fit=crop&w=600&q=80"}
+      ];
+
+      const container = document.getElementById(section);
+      container.innerHTML = "";
+      let data = section === "products" ? products : offers;
+      data.forEach(item => {
+        container.innerHTML += `
+          <div class="product">
+            <img src="${item.image}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p>السعر: ${item.price} جنيه</p>
+          </div>`;
+      });
+    }
+
+    function loadSupportNumber() {
+      const supportNumber = localStorage.getItem("supportNumber") || "201288416816";
+      document.getElementById("supportLink").href = "https://wa.me/" + supportNumber;
+    }
+
+    window.onload = function() {
+      loadSupportNumber();
+    }
+  </script>
+</body>
+</html>
